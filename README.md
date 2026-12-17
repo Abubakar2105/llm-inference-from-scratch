@@ -12,7 +12,7 @@ Learning LLM inference engineering by building an inference engine from scratch,
 
 | # | Step | Notebook | Status |
 |---|------|----------|--------|
-| 1 | Inference path: prefill, decode, manual generation loop | [01_baseline_inference_loop.ipynb](01_baseline_inference_loop.ipynb) | in progress |
+| 1 | Inference path: prefill, decode, manual generation loop | [01_baseline_inference_loop.ipynb](01_baseline_inference_loop.ipynb) | done |
 | 2 | Naive streaming server | | |
 | 3 | Batching | | |
 | 4 | KV caching | [02_kv_cache_speedup.ipynb](02_kv_cache_speedup.ipynb) | done |
@@ -24,6 +24,22 @@ Learning LLM inference engineering by building an inference engine from scratch,
 | 10 | Real traffic | | |
 | 11 | Distributed serving | | |
 | 12 | Reading vLLM, SGLang and TensorRT-LLM | | |
+
+## Contents
+
+| File | What it is |
+|------|------------|
+| [01_baseline_inference_loop.ipynb](01_baseline_inference_loop.ipynb) | Baseline prefill and decode loop with a hand-written greedy generation loop and timing of TTFT, TPOT and throughput |
+| [02_kv_cache_speedup.ipynb](02_kv_cache_speedup.ipynb) | KV cache benchmark comparing generation with and without the cache at 50, 100 and 200 tokens, plus cache memory measurement |
+| [diagrams/kv_cache.png](diagrams/kv_cache.png) | Diagram of how the KV cache stores and reuses keys and values |
+
+## Running the notebooks
+
+The notebooks were run on a Kaggle Tesla T4. To run them yourself:
+
+1. Open the notebook in Kaggle (or Jupyter with a CUDA GPU) and turn on a GPU accelerator.
+2. Install the dependencies if they are missing: `pip install torch transformers huggingface_hub datasets`.
+3. Run the cells from top to bottom. The model `Qwen/Qwen2.5-0.5B-Instruct` is downloaded from Hugging Face on first run.
 
 ## Step 1: baseline inference loop
 
